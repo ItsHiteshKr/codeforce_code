@@ -1,0 +1,95 @@
+Codeforces problem ka explanation
+=================================
+
+Problem me numerator string p aur denominator string q diya hai.
+
+Numerator aur denominator me same letters ko cancel kar sakte hain.
+Cancellation ke baad numerator me exactly "six" bachna chahiye aur
+denominator me koi bhi letter nahi bachna chahiye.
+
+Example:
+
+p = sinx
+q = n
+
+Numerator me se 'n' cancel karne ke baad "six" bachta hai,
+isliye answer YES hai.
+
+
+Tumhare code me main galti
+---------------------------
+
+Code me ye condition thi:
+
+    if (count == 3 && result.size() == 3)
+
+`count` bache hue total letters ko count karta hai, lekin
+`result.size()` sirf alag-alag letters ki sankhya batata hai.
+
+Example:
+
+    bacha hua string = "sii"
+
+Is case me:
+
+    count = 3
+    result.size() = 2
+
+Kyuki `result` me `s` aur `i` hi alag letters hain.
+Lekin hume sirf 3 letters nahi chahiye; hume exactly:
+
+    s = 1
+    i = 1
+    x = 1
+
+chahiye.
+
+Isliye condition ko is tarah check kiya gaya:
+
+    arr1['s' - 'a'] == 1
+    arr1['i' - 'a'] == 1
+    arr1['x' - 'a'] == 1
+
+Aur denominator me kuch bhi remaining nahi hona chahiye:
+
+    arr2['s' - 'a'] == 0
+    arr2['i' - 'a'] == 0
+    arr2['x' - 'a'] == 0
+
+`arr1` numerator ke bache hue letters ki frequency rakhta hai aur
+`arr2` denominator ke bache hue letters ki frequency rakhta hai.
+
+
+Input me 5 kyu hai?
+--------------------
+
+Input ka pehla number `t` test cases ki sankhya hai.
+
+    5
+
+ka matlab hai ki neeche 5 test cases diye gaye hain.
+Isliye Codeforces ke sample input me `5` bilkul sahi hai.
+
+Har test case me:
+
+    n m
+    p
+    q
+
+diya hota hai.
+
+`n` aur `m` strings ki lengths hain. Code me inhe read kiya gaya hai,
+lekin strings ki actual lengths se bhi kaam ho jata hai, isliye unka
+direct use zaroori nahi hai.
+
+
+Corrected condition
+-------------------
+
+    if (count == 3 && arr1['s' - 'a'] == 1 &&
+        arr1['i' - 'a'] == 1 && arr1['x' - 'a'] == 1 &&
+        arr2['s' - 'a'] == 0 && arr2['i' - 'a'] == 0 &&
+        arr2['x' - 'a'] == 0)
+
+Is condition se answer tabhi YES aayega jab cancellation ke baad
+exactly "six" bachega.
